@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa Pérez | Diseño y Comunicación Visual</title>
+    <!-- Google Fonts: Montserrat (400, 500, 700, 400i, 500i) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        crema: '#F7F7F7',
+                        negro: '#1A1A1A',
+                        lavanda: '#8B6FD6',
+                        lila: '#DCC6FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos base y tipografía */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F7F7F7;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación sutil para destellos y formas orgánicas */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 7.5s ease-in-out 1.5s infinite;
+        }
+
+        /* Transición de tarjetas de proyecto */
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -15px rgba(26, 26, 26, 0.12);
+        }
+
+        /* Barra de desplazamiento minimalista */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F7F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DCC6FF;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B6FD6;
+        }
+
+        /* Ocultar scrollbar en barra de filtros móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Mezcla natural para logotipos sobre fondos claros */
+        .logo-blend {
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body class="bg-crema text-negro antialiased selection:bg-lila selection:text-negro">
+
+    <!-- =========================================================
+         DEFINICIÓN VECTORIAL DE ALTA FIDELIDAD DEL LOGOTIPO OFICIAL VJP
+         (Fiel a image_797bcc.png: monograma caligráfico + flores orgánicas)
+    ========================================================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <defs>
+            <symbol id="vjp-official-logo" viewBox="0 0 400 440">
+                <!-- Flor pequeña superior izquierda (#5B74DB) -->
+                <g fill="none" stroke="#5B74DB" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Pétalo superior -->
+                    <path d="M78 128 C66 108, 60 88, 67 84 C75 80, 81 102, 81 125"/>
+                    <!-- Pétalo superior derecho -->
+                    <path d="M81 126 C84 106, 92 94, 99 98 C106 103, 98 119, 83 130"/>
+                    <!-- Pétalo derecho -->
+                    <path d="M84 132 C98 130, 108 131, 109 138 C110 146, 97 148, 84 137"/>
+                    <!-- Pétalo inferior -->
+                    <path d="M82 138 C89 154, 88 170, 80 171 C72 172, 68 156, 76 138"/>
+                    <!-- Pétalo izquierdo inferior -->
+                    <path d="M74 137 C58 142, 47 151, 49 158 C50 162, 46 146, 51 140 C56 134, 67 135, 74 135"/>
+                    <!-- Pétalo izquierdo superior -->
+                    <path d="M74 132 C58 130, 46 127, 48 117 C49 109, 51 108, 60 115 C67 120, 73 125, 77 129"/>
+                    <circle cx="79" cy="132" r="4.5" fill="#5B74DB"/>
+                </g>
+
+                <!-- Flor grande inferior derecha (#A66AF0) -->
+                <g fill="none" stroke="#A66AF0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Pétalo superior izquierdo -->
+                    <path d="M286 228 C264 196, 248 158, 260 146 C272 135, 286 164, 288 222"/>
+                    <!-- Pétalo superior derecho -->
+                    <path d="M291 224 C295 190, 300 168, 318 166 C334 164, 336 196, 318 214 C308 224, 300 228, 294 232"/>
+                    <!-- Pétalo derecho -->
+                    <path d="M297 236 C312 242, 326 234, 340 236 C352 238, 353 254, 344 261 C333 269, 316 263, 304 250 C299 245, 296 242, 294 240"/>
+                    <!-- Pétalo inferior -->
+                    <path d="M293 243 C305 268, 307 302, 294 310 C282 317, 274 294, 273 272 C272 258, 276 248, 282 243"/>
+                    <!-- Pétalo inferior izquierdo -->
+                    <path d="M278 242 C258 248, 236 254, 231 274 C228 286, 232 292, 228 286 C222 275, 224 254, 238 247 C250 242, 264 244, 276 240"/>
+                    <!-- Pétalo izquierdo -->
+                    <path d="M277 236 C256 234, 232 232, 228 216 C225 204, 228 192, 232 192 C242 200, 260 212, 281 226"/>
+                    <circle cx="287" cy="235" r="7" fill="#A66AF0"/>
+                </g>
+
+                <!-- Monograma Caligráfico VJP (#1A1A1A) -->
+                <g fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Arco superior envolvente de la P -->
+                    <path d="M120 116 C120 88, 178 40, 222 40 C264 40, 258 84, 226 128 C206 155, 192 174, 182 184" stroke-width="11"/>
+                    <!-- Trazo V estilizada a la izquierda conectando al asta -->
+                    <path d="M120 198 C119 182, 123 164, 126 160 C131 174, 141 232, 150 250 C158 266, 165 256, 162 214 C159 175, 152 132, 151 91" stroke-width="11"/>
+                    <!-- Asta principal vertical descendente con curva de gancho J inferior -->
+                    <path d="M151 91 C160 124, 174 162, 184 202 C196 252, 206 312, 211 352 C214 376, 204 388, 190 384 C174 379, 165 356, 169 336" stroke-width="11.5"/>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- =========================================================
+         BARRA DE NAVEGACIÓN FIJA (STICKY)
+    ========================================================== -->
+    <header id="navbar" class="sticky top-0 z-40 bg-crema/90 backdrop-blur-md border-b border-negro/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo: Monograma Oficial VJP + Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-full bg-white border border-lila/80 flex items-center justify-center shadow-sm group-hover:border-lavanda transition-colors overflow-hidden p-1">
+                        <div class="vjp-logo-slot w-full h-full flex items-center justify-center">
+                            <svg class="w-full h-full" aria-label="Logotipo oficial Vanessa Pérez VJP"><use href="#vjp-official-logo"></use></svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-[0.18em] text-sm sm:text-base text-negro leading-none">VANESSA PÉREZ</span>
+                        <span class="text-[10px] tracking-[0.2em] text-negro/60 uppercase mt-1 hidden sm:block">Diseño Visual</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación escritorio -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                    <a href="#inicio" class="text-negro/80 hover:text-lavanda transition-colors">Inicio</a>
+                    <a href="#sobre-mi" class="text-negro/80 hover:text-lavanda transition-colors">Sobre mí</a>
+                    <a href="#servicios" class="text-negro/80 hover:text-lavanda transition-colors">Servicios</a>
+                    <a href="#proyectos" class="text-negro/80 hover:text-lavanda transition-colors">Proyectos</a>
+                    <a href="#contacto" class="text-negro/80 hover:text-lavanda transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Controles derechos: Modo Edición + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                   
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl border border-negro/10 bg-white text-negro hover:border-lavanda focus:outline-none" aria-label="Abrir menú">
+                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil desplegable -->
+        <div id="mobileMenu" class="hidden md:hidden bg-crema border-t border-negro/10 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-lila/30">Inicio</a>
+            <a href="#sobre-mi" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-lila/30">Sobre mí</a>
+            <a href="#servicios" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-lila/30">Servicios</a>
+            <a href="#proyectos" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-lila/30">Proyectos</a>
+            <a href="#contacto" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-lila/30">Contacto</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         SECCIÓN 1: HERO / PORTADA EDITORIAL
+    ========================================================== -->
+    <section id="inicio" class="relative overflow-hidden pt-14 pb-24 sm:pt-20 sm:pb-32">
+        <!-- Formas orgánicas sutiles en las esquinas -->
+        <svg class="pointer-events-none absolute -top-12 -left-16 w-64 sm:w-80 opacity-45 text-lila" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.4,41.4C63.4,53.6,51,63.4,37.1,70.7C23.2,78,7.8,82.8,-7.1,81.7C-22,80.6,-36.4,73.6,-49.1,64.3C-61.8,55,-72.8,43.4,-79.1,29.5C-85.4,15.6,-87,-0.6,-83.1,-15.5C-79.2,-30.4,-69.8,-44,-57.5,-52.8C-45.2,-61.6,-30,-65.6,-15.7,-71.6C-1.4,-77.6,12,-85.6,26.1,-84.9C40.2,-84.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-20 -right-16 w-72 sm:w-96 opacity-40 text-lila" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M39.9,-65.7C52.1,-58.5,62.7,-48.2,70.5,-35.6C78.3,-23,83.3,-8.1,81.9,6.2C80.5,20.5,72.7,34.2,62.3,45.2C51.9,56.2,38.9,64.5,24.7,69.6C10.5,74.7,-4.9,76.6,-19.8,73.1C-34.7,69.6,-49.1,60.7,-59.8,48.5C-70.5,36.3,-77.5,20.8,-79.3,4.5C-81.1,-11.8,-77.7,-28.9,-68.4,-42.1C-59.1,-55.3,-43.9,-64.6,-28.7,-70.1C-13.5,-75.6,1.7,-77.3,16.4,-74.5C31.1,-71.7,27.7,-72.9,39.9,-65.7Z" transform="translate(100 100)" />
+        </svg>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Logotipo Oficial VJP protagonista sobre fondo crema -->
+            <div class="relative inline-flex flex-col items-center justify-center mb-6 reveal">
+                <div class="vjp-logo-slot w-52 h-56 sm:w-64 sm:h-72 mx-auto flex items-center justify-center animate-float">
+                    <svg class="w-full h-full drop-shadow-sm" aria-label="Logotipo oficial Vanessa Pérez VJP"><use href="#vjp-official-logo"></use></svg>
+                </div>
+                <!-- Botón rápido de cambio de logo visible solo en Modo Edición -->
+                <label id="heroLogoEditBtn" for="customLogoInput" class="hidden mt-2 cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-lavanda/50 text-lavanda text-xs font-bold hover:bg-lavanda hover:text-white transition-colors shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    Probar otro logo
+                </label>
+            </div>
+
+            <!-- Título principal -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.22em] text-negro uppercase reveal">
+                VANESSA PÉREZ
+            </h1>
+
+            <!-- Especialidad -->
+            <div class="flex items-center justify-center gap-4 mt-4 reveal">
+                <span class="h-[1px] w-10 sm:w-16 bg-negro/25"></span>
+                <p class="text-xs sm:text-sm font-medium tracking-[0.28em] text-negro/75 uppercase">
+                    DISEÑO Y COMUNICACIÓN VISUAL
+                </p>
+                <span class="h-[1px] w-10 sm:w-16 bg-negro/25"></span>
+            </div>
+
+            <!-- Eslogan en Montserrat Italic -->
+            <p class="mt-6 text-lg sm:text-2xl italic font-normal text-lavanda reveal">
+                «Donde las ideas encuentran su forma»
+            </p>
+
+            <!-- Botones de acción -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                <a href="#proyectos" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-negro text-crema text-sm font-medium tracking-wider uppercase hover:bg-lavanda transition-colors shadow-md">
+                    Explorar Portafolio
+                </a>
+                <a href="#contacto" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-negro border border-negro/20 text-sm font-medium tracking-wider uppercase hover:border-lavanda hover:text-lavanda transition-colors">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: SOBRE MÍ Y PROPUESTA DE VALOR
+    ========================================================== -->
+    <section id="sobre-mi" class="py-20 sm:py-28 bg-white border-y border-negro/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Marco limpio para la fotografía natural de Vanessa -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative max-w-sm mx-auto">
+                        <!-- Fondo decorativo lila desplazado -->
+                        <div class="absolute -inset-3 rounded-3xl bg-lila/45 -rotate-2"></div>
+                        <div class="relative rounded-3xl overflow-hidden bg-crema border border-negro/10 aspect-[4/5] flex flex-col items-center justify-center shadow-sm group">
+                            <img id="profilePhotoImg" src="" alt="Retrato de Vanessa Pérez" class="hidden w-full h-full object-cover">
+
+                            <!-- Placeholder editorial cuando no hay foto cargada -->
+                            <div id="profilePhotoPlaceholder" class="p-8 text-center flex flex-col items-center justify-center h-full">
+                                <div class="w-20 h-20 rounded-full bg-lila/50 flex items-center justify-center mb-5 text-lavanda">
+                                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xs font-bold tracking-[0.2em] uppercase text-negro/70">Fotografía Personal</p>
+                                <p class="text-xs text-negro/50 mt-2 max-w-[200px] leading-relaxed">
+                                    Retrato natural con buena iluminación y fondo limpio.
+                                </p>
+                                <span class="mt-3 px-3 py-1 rounded-full bg-lila/50 text-negro text-[10px] font-bold tracking-wider">
+                                    Etiqueta: [FOTO_PERFIL]
+                                </span>
+                                <label for="profilePhotoInput" class="mt-4 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-lavanda/40 text-lavanda text-xs font-medium hover:bg-lavanda hover:text-white transition-colors shadow-sm">
+                                    Probar mi foto
+                                </label>
+                            </div>
+
+                            <!-- Botón flotante para cambiar foto si ya hay una cargada o en Modo Edición -->
+                            <label for="profilePhotoInput" id="changeProfilePhotoBtn" class="hidden absolute bottom-4 right-4 cursor-pointer px-3.5 py-2 rounded-full bg-negro/80 text-white text-xs font-medium hover:bg-lavanda transition-colors backdrop-blur-sm">
+                                Cambiar foto
+                            </label>
+                            <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto editorial y 3 pilares -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="inline-flex items-center gap-2 text-lavanda text-xs font-bold tracking-[0.22em] uppercase mb-3">
+                        <span>Sobre mí</span>
+                        <span class="w-8 h-[1.5px] bg-lavanda"></span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-negro leading-tight">
+                        Hola, soy Vanessa Pérez.
+                    </h2>
+                    <p class="mt-5 text-base sm:text-lg text-negro/80 leading-relaxed font-normal">
+                        Soy diseñadora y creadora de contenidos visuales enfocada en transformar ideas en piezas gráficas con intención comunicativa. Para mí, diseñar no se trata solo de crear algo atractivo, sino de comprender a cada proyecto y a su público objetivo para construir soluciones funcionales, claras y con personalidad. Combino una estética limpia y moderna con detalles orgánicos que dan vida a cada concepto.
+                    </p>
+
+                    <!-- 3 Pilares visuales -->
+                    <div class="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-crema border border-negro/5">
+                            <span class="text-lavanda font-bold text-sm">01</span>
+                            <h3 class="mt-2 font-bold text-sm text-negro">Creatividad con propósito</h3>
+                            <p class="mt-1.5 text-xs text-negro/70 leading-relaxed">Cada color, trazo y composición responde a una intención comunicativa clara.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-crema border border-negro/5">
+                            <span class="text-lavanda font-bold text-sm">02</span>
+                            <h3 class="mt-2 font-bold text-sm text-negro">Enfoque en el público</h3>
+                            <p class="mt-1.5 text-xs text-negro/70 leading-relaxed">Analizo necesidades y audiencias para diseñar propuestas que conecten de verdad.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-crema border border-negro/5">
+                            <span class="text-lavanda font-bold text-sm">03</span>
+                            <h3 class="mt-2 font-bold text-sm text-negro">Proceso transparente</h3>
+                            <p class="mt-1.5 text-xs text-negro/70 leading-relaxed">Del boceto inicial a la pieza final: documento las decisiones detrás de cada diseño.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: SERVICIOS / ESPECIALIDADES (CONTRASTE #1A1A1A)
+    ========================================================== -->
+    <section id="servicios" class="py-20 sm:py-28 bg-negro text-crema relative overflow-hidden">
+        <!-- Línea orgánica decorativa sutil -->
+        <svg class="pointer-events-none absolute top-0 right-0 w-72 opacity-10 text-lila" viewBox="0 0 200 200" fill="none">
+            <path d="M20 180C60 120 120 140 180 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="150" cy="60" r="3" fill="currentColor"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal">
+                <div>
+                    <span class="text-lila text-xs font-bold tracking-[0.25em] uppercase">Especialidades</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-crema">¿Cómo doy forma a tus ideas?</h2>
+                </div>
+                <p class="text-sm text-crema/70 max-w-md italic">
+                    Soluciones visuales que equilibran sensibilidad estética, funcionalidad y coherencia de marca. Haz clic en cualquier área para explorar sus proyectos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Área 01 -->
+                <button type="button" onclick="filterAndScroll('Identidad Visual y Diseño Tipográfico')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">01</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Identidad Visual y Diseño Tipográfico</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Logotipos, monogramas, paletas cromáticas, diseño de fuentes manuscritas y sistemas gráficos que reflejan la esencia de cada marca.
+                    </p>
+                </button>
+                <!-- Área 02 -->
+                <button type="button" onclick="filterAndScroll('Ilustración Digital y Dibujo Anatómico')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">02</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Ilustración Digital y Dibujo Anatómico</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Diseño de personajes, ilustración vectorial y dibujo anatómico tradicional a lápiz y carboncillo con carácter expresivo.
+                    </p>
+                </button>
+                <!-- Área 03 -->
+                <button type="button" onclick="filterAndScroll('Animación 2D y Modelado 3D')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">03</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Animación 2D y Modelado 3D</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Personajes 3D en movimiento, ciclos de caminata, efectos visuales cuadro a cuadro y fundamentos clásicos de animación.
+                    </p>
+                </button>
+                <!-- Área 04 -->
+                <button type="button" onclick="filterAndScroll('Edición de Video y Contenido Audiovisual')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">04</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Edición de Video y Contenido Audiovisual</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Reels promocionales, ritmo musical, motion graphics y storytelling audiovisual con transiciones creativas para redes.
+                    </p>
+                </button>
+                <!-- Área 05 -->
+                <button type="button" onclick="filterAndScroll('Fotografía Digital y Edición')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">05</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Fotografía Digital y Edición</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Paisaje con luz natural, retrato documental y retoque compositivo enfocado en resaltar emociones y contraste cromático.
+                    </p>
+                </button>
+                <!-- Área 06 (AL FINAL) -->
+                <button type="button" onclick="filterAndScroll('Diseño Editorial y Publicitario')" class="text-left p-7 rounded-3xl bg-white/5 border border-white/10 hover:border-lavanda hover:bg-white/10 transition-all group reveal">
+                    <span class="text-3xl font-bold text-lavanda">06</span>
+                    <h3 class="mt-4 text-lg font-bold text-crema group-hover:text-lila transition-colors">Diseño Editorial y Publicitario</h3>
+                    <p class="mt-3 text-xs sm:text-sm text-crema/70 leading-relaxed">
+                        Revistas, menús físicos y digitales, campañas impresas con preprensa técnica y displays 3D validados con maqueta a escala.
+                    </p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: GALERÍA INTERACTIVA DE PROYECTOS (19 TRABAJOS)
+    ========================================================== -->
+    <section id="proyectos" class="py-20 sm:py-28 bg-crema">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado de sección -->
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-lavanda text-xs font-bold tracking-[0.25em] uppercase">Portafolio Seleccionado</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-negro">Proyectos y Casos de Estudio</h2>
+                <p class="mt-3 text-sm sm:text-base text-negro/70">
+                    Explora mis trabajos por disciplina. Haz clic en cualquier tarjeta para conocer el reto, el proceso creativo y las decisiones de diseño.
+                </p>
+            </div>
+
+            <!-- Barra de Filtros por Categoría -->
+            <div id="filterBar" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-4 reveal" role="tablist" aria-label="Filtrar proyectos por categoría">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Contador de proyectos visibles -->
+            <div class="flex items-center justify-between mb-6 text-xs text-negro/60 reveal">
+                <span id="projectsCount" class="font-medium">Mostrando 19 proyectos</span>
+                <span class="hidden sm:inline italic">Ordenados del 01 al 06</span>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: CIERRE Y CONTACTO
+    ========================================================== -->
+    <section id="contacto" class="py-20 sm:py-28 bg-white border-t border-negro/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Columna izquierda: Mensaje y datos -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-lavanda text-xs font-bold tracking-[0.25em] uppercase">Contacto</span>
+                    <h2 class="mt-3 text-3xl sm:text-4xl italic font-normal text-negro leading-snug">
+                        «¿Tienes una idea en mente? Démosle forma.»
+                    </h2>
+                    <p class="mt-4 text-sm text-negro/70 leading-relaxed">
+                        Si buscas colaborar en un proyecto de identidad visual, diseño editorial, ilustración o contenido digital, escríbeme y platiquemos sobre tu idea.
+                    </p>
+
+                    <div class="mt-8 space-y-4">
+                        <!-- Correo con botón copiar -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-crema border border-negro/10">
+                            <div class="min-w-0">
+                                <p class="text-[11px] uppercase tracking-wider text-negro/50 font-bold">Correo electrónico</p>
+                                <p id="emailText" class="text-sm font-medium text-negro truncate">contacto@vanessaperez.design</p>
+                            </div>
+                            <button type="button" onclick="copyEmail()" class="ml-3 px-3 py-1.5 rounded-full bg-white border border-negro/15 text-xs font-medium hover:border-lavanda hover:text-lavanda transition-colors shrink-0">
+                                Copiar
+                            </button>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="p-4 rounded-2xl bg-crema border border-negro/10">
+                            <p class="text-[11px] uppercase tracking-wider text-negro/50 font-bold">Ubicación</p>
+                            <p class="text-sm font-medium text-negro mt-0.5">Monterrey, Nuevo León, México</p>
+                        </div>
+
+                        <!-- Redes sociales -->
+                        <div class="flex items-center gap-3 pt-2">
+                            <a id="behanceLink" href="https://www.behance.net" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-crema border border-negro/10 text-xs font-bold tracking-wider uppercase hover:bg-lavanda hover:text-white hover:border-lavanda transition-colors">
+                                Behance
+                            </a>
+                            <a id="instagramLink" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-crema border border-negro/10 text-xs font-bold tracking-wider uppercase hover:bg-lavanda hover:text-white hover:border-lavanda transition-colors">
+                                Instagram
+                            </a>
+                            <a href="https://www.linkedin.com/in/vanessa-p%C3%A9rez-p%C3%A9rez-60899b314/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-crema border border-negro/10 text-xs font-bold tracking-wider uppercase hover:bg-lavanda hover:text-white hover:border-lavanda transition-colors">
+                                LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Formulario interactivo -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate class="p-6 sm:p-8 rounded-3xl bg-crema border border-negro/10 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contactName" class="block text-xs font-bold uppercase tracking-wider text-negro/70 mb-2">Nombre</label>
+                                <input type="text" id="contactName" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-white border border-negro/15 text-sm focus:outline-none focus:border-lavanda transition-colors">
+                            </div>
+                            <div>
+                                <label for="contactEmail" class="block text-xs font-bold uppercase tracking-wider text-negro/70 mb-2">Correo</label>
+                                <input type="email" id="contactEmail" required placeholder="tu@correo.com" class="w-full px-4 py-3 rounded-xl bg-white border border-negro/15 text-sm focus:outline-none focus:border-lavanda transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="contactTopic" class="block text-xs font-bold uppercase tracking-wider text-negro/70 mb-2">Tipo de proyecto</label>
+                            <select id="contactTopic" class="w-full px-4 py-3 rounded-xl bg-white border border-negro/15 text-sm focus:outline-none focus:border-lavanda transition-colors">
+                                <option value="Identidad Visual y Tipografía">Identidad Visual y Tipografía</option>
+                                <option value="Diseño Editorial y Publicitario">Diseño Editorial y Publicitario</option>
+                                <option value="Ilustración y Dibujo">Ilustración y Dibujo</option>
+                                <option value="Video, Animación o Redes Sociales">Video, Animación o Redes Sociales</option>
+                                <option value="Otro proyecto creativo">Otro proyecto creativo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="contactMessage" class="block text-xs font-bold uppercase tracking-wider text-negro/70 mb-2">Cuéntame tu idea</label>
+                            <textarea id="contactMessage" rows="4" required placeholder="¿Qué quieres comunicar o diseñar?" class="w-full px-4 py-3 rounded-xl bg-white border border-negro/15 text-sm focus:outline-none focus:border-lavanda transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Mensajes de validación o éxito -->
+                        <div id="formFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-negro text-crema text-sm font-bold tracking-wider uppercase hover:bg-lavanda transition-colors shadow-sm">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="py-10 bg-crema border-t border-negro/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="vjp-logo-slot w-9 h-9 flex items-center justify-center">
+                    <svg class="w-full h-full" aria-label="Logotipo Vanessa Pérez VJP"><use href="#vjp-official-logo"></use></svg>
+                </div>
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-negro">VANESSA PÉREZ</span>
+            </div>
+            <p class="text-xs italic text-negro/60">«Donde las ideas encuentran su forma»</p>
+            <p class="text-xs text-negro/60">© 2026 Vanessa Pérez. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL DE CASO DE ESTUDIO
+    ========================================================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-negro/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
+        <div class="bg-crema rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-negro/10 relative">
+            <!-- Botón cerrar -->
+            <button type="button" onclick="closeModal()" class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-negro/10 flex items-center justify-center text-negro hover:bg-lavanda hover:text-white transition-colors shadow-sm" aria-label="Cerrar caso de estudio">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="p-6 sm:p-10 clear-both">
+                <!-- Categoría y año -->
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                    <span id="modalCategory" class="px-3 py-1 rounded-full bg-lila/60 text-negro text-xs font-bold tracking-wide"></span>
+                    <span id="modalYear" class="text-xs font-bold text-lavanda"></span>
+                </div>
+
+                <!-- Título -->
+                <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-negro leading-tight"></h3>
+
+                <!-- Área visual ampliada (Imagen / Video / Placeholder SVG) -->
+                <div class="mt-6 rounded-2xl overflow-hidden bg-white border border-negro/10 relative">
+                    <div id="modalMediaContainer" class="w-full aspect-video flex items-center justify-center bg-crema">
+                        <!-- Contenido dinámico -->
+                    </div>
+
+                </div>
+
+
+                <!-- Cuerpo del Caso de Estudio -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-2xl bg-white border border-negro/5">
+                        <span class="text-xs font-bold text-lavanda tracking-wider">01. EL RETO Y EL PÚBLICO</span>
+                        <p id="modalChallenge" class="mt-2.5 text-sm text-negro/80 leading-relaxed"></p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-negro/5">
+                        <span class="text-xs font-bold text-lavanda tracking-wider">02. PROCESO CREATIVO</span>
+                        <p id="modalProcess" class="mt-2.5 text-sm text-negro/80 leading-relaxed"></p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-negro/5">
+                        <span class="text-xs font-bold text-lavanda tracking-wider">03. DECISIONES DE DISEÑO</span>
+                        <p id="modalDecisions" class="mt-2.5 text-sm text-negro/80 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Herramientas utilizadas -->
+                <div class="mt-6 pt-6 border-t border-negro/10 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-negro/50 mr-2">Herramientas:</span>
+                    <div id="modalTools" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificación discreta (sin alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-negro text-crema text-xs sm:text-sm font-medium shadow-xl border border-lavanda/40 transition-all"></div>
+
+    <!-- =========================================================
+         JAVASCRIPT: DATOS DE LOS 19 PROYECTOS E INTERACTIVIDAD
+    ========================================================== -->
+    <script>
+        /* =========================================================
+           ENLACES_PORTAFOLIO — ZONA PRINCIPAL DE EDICIÓN
+           Usa Ctrl+F (o Cmd+F en Mac) y busca cualquier etiqueta
+           entre corchetes, por ejemplo: [IMG_03_CHISTITCH]
+           Reemplaza el texto "PEGA_AQUI_..." por tu ruta local
+           (ej. "assets/chistitch.jpg") o enlace web ("https://...").
+        ========================================================== */
+        const ENLACES_PORTAFOLIO = {
+            // --- IDENTIDAD Y CONTACTO ---
+            /* [LOGO_VJP] */           logo_vjp: "assets/Logo.png",
+            /* [FOTO_PERFIL] */        foto_perfil: "assets/Yo.jpeg",
+            /* [CONTACTO_EMAIL] */     contacto_email: "perezperezvanessa47@gmail.com",
+            /* [CONTACTO_INSTAGRAM] */ contacto_instagram: "https://www.instagram.com/vane_jpp/",
+            /* [CONTACTO_BEHANCE] */   contacto_behance: "https://www.behance.net/vanessaprezprez1",
+
+            // --- CATEGORÍA 01: IDENTIDAD VISUAL Y DISEÑO TIPOGRÁFICO ---
+            /* [IMG_01_SIMPLETIP] */                img_01_simpletip: "assets/composicion_tipografia_mejorada.png",
+            /* [GALERIA_01_SIMPLETIP_PROCESO] */    galeria_01_simpletip_proceso: "PEGA_AQUI_ENLACE_GALERIA_01_SIMPLETIP_PROCESO",
+            /* [IMG_02_IDENTIDAD_VJP] */            img_02_identidad_vjp: "assets/Identidad visual de Vanessa Pérez.png",
+
+            // --- CATEGORÍA 02: ILUSTRACIÓN DIGITAL Y DIBUJO ANATÓMICO ---
+            /* [IMG_03_CHISTITCH] */                img_03_chistitch: "assets/Chistitch.png",
+            /* [GALERIA_03_CHISTITCH_BOCETO] */     galeria_03_chistitch_boceto: "PEGA_AQUI_ENLACE_GALERIA_03_CHISTITCH_BOCETO",
+            /* [IMG_04_PANDA] */                    img_04_panda: "assets/Panda.png",
+            /* [GALERIA_04_PANDA_BOCETO] */         galeria_04_panda_boceto: "PEGA_AQUI_ENLACE_GALERIA_04_PANDA_BOCETO",
+            /* [IMG_05_ANATOMIA_MASCULINA] */       img_05_anatomia_masculina: "assets/Esqueleto.png",
+            /* [GALERIA_05_ANATOMIA_VISTAS] */      galeria_05_anatomia_vistas: "PEGA_AQUI_ENLACE_GALERIA_05_ANATOMIA_VISTAS",
+            /* [IMG_06_ANATOMIA_FEMENINA] */        img_06_anatomia_femenina: "assets/Dibujos en carboncillo.png",
+            /* [GALERIA_06_CARBONCILLO_TRESCUARTOS] */ galeria_06_carboncillo_trescuartos: "PEGA_AQUI_ENLACE_GALERIA_06_CARBONCILLO_TRESCUARTOS",
+            /* [IMG_07_RETRATO] */                  img_07_retrato: "assets/Retrato.png",
+            /* [IMG_08_CRIATURA] */                 img_08_criatura: "assets/Animal Fantástico.png",
+
+            // --- CATEGORÍA 03: ANIMACIÓN 2D Y MODELADO 3D (VIDEOS) ---
+            /* [VID_09_UNIDAD01] */                 vid_09_unidad01: "assets/Video 5.mp4",
+            /* [POSTER_09_UNIDAD01] */              poster_09_unidad01: "PEGA_AQUI_ENLACE_POSTER_09_UNIDAD01",
+            /* [VID_10_FUEGO] */                    vid_10_fuego: "assets/Video 3.mp4",
+            /* [POSTER_10_FUEGO] */                 poster_10_fuego: "PEGA_AQUI_ENLACE_POSTER_10_FUEGO",
+            /* [VID_11_REBOTE] */                   vid_11_rebote: "assets/Video 4.mp4",
+            /* [POSTER_11_REBOTE] */                poster_11_rebote: "PEGA_AQUI_ENLACE_POSTER_11_REBOTE",
+
+            // --- CATEGORÍA 04: EDICIÓN DE VIDEO Y CONTENIDO AUDIOVISUAL (VIDEOS) ---
+            /* [VID_12_NEONFEST] */                 vid_12_neonfest: "assets/Video.mp4",
+            /* [POSTER_12_NEONFEST] */              poster_12_neonfest: "PEGA_AQUI_ENLACE_POSTER_12_NEONFEST",
+            /* [VID_13_ELSALVADOR] */               vid_13_elsalvador: "assets/Video 2.mp4",
+            /* [POSTER_13_ELSALVADOR] */            poster_13_elsalvador: "PEGA_AQUI_ENLACE_POSTER_13_ELSALVADOR",
+
+            // --- CATEGORÍA 05: FOTOGRAFÍA DIGITAL Y EDICIÓN ---
+            /* [IMG_14_YOSEMITE] */                 img_14_yosemite: "assets/Yosemite.jpeg",
+            /* [IMG_15_ABUELOS] */                  img_15_abuelos: "assets/Mis abuelos.png",
+            /* [GALERIA_15_ABUELOS_ORIGINAL] */     galeria_15_abuelos_original: "PEGA_AQUI_ENLACE_GALERIA_15_ABUELOS_ORIGINAL",
+
+            // --- CATEGORÍA 06 (AL FINAL): DISEÑO EDITORIAL Y PUBLICITARIO ---
+            /* [IMG_16_REVISTA_EL_CUENTO] */        img_16_revista_el_cuento: "assets/Revista.png",
+            /* [GALERIA_16_REVISTA_INTERIOR] */     galeria_16_revista_interior: "PEGA_AQUI_ENLACE_GALERIA_16_REVISTA_INTERIOR",
+            /* [IMG_17_MENU_KARIKAPE] */            img_17_menu_karikape: "assets/Menú de Café Karí Kape y Delicias.png",
+            /* [GALERIA_17_KARIKAPE_TRELLO] */      galeria_17_karikape_trello: "PEGA_AQUI_ENLACE_GALERIA_17_KARIKAPE_TRELLO",
+            /* [IMG_18_CAMPANA_NEONFEST] */         img_18_campana_neonfest: "assets/Cartel.png",
+            /* [GALERIA_18_NEONFEST_LONA] */        galeria_18_neonfest_lona: "PEGA_AQUI_ENLACE_GALERIA_18_NEONFEST_LONA",
+            /* [IMG_19_DISPLAY_MARIO] */            img_19_display_mario: "Assets/Display.png",
+            /* [GALERIA_19_MARIO_MAQUETA] */        galeria_19_mario_maqueta: "PEGA_AQUI_ENLACE_GALERIA_19_MARIO_MAQUETA"
+        };
+
+        // Utilidades para detectar enlaces reales vs placeholders "PEGA_AQUI_"
+        function isRealLink(val) {
+            return typeof val === "string" && val.trim() !== "" && !val.trim().startsWith("PEGA_AQUI_");
+        }
+
+        function getEmbedUrl(url) {
+            if (!url) return null;
+            // YouTube (watch?v=, youtu.be/, shorts/)
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+            // Google Drive (/file/d/ID/view o /preview)
+            const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+            return null;
+        }
+
+        // Categorías oficiales del portafolio (Diseño Editorial y Publicitario al final como 06)
+        const CATEGORIES = [
+            "Todos",
+            "Identidad Visual y Diseño Tipográfico",
+            "Ilustración Digital y Dibujo Anatómico",
+            "Animación 2D y Modelado 3D",
+            "Edición de Video y Contenido Audiovisual",
+            "Fotografía Digital y Edición",
+            "Diseño Editorial y Publicitario"
+        ];
+
+        // Catálogo completo de los 19 trabajos en el orden exacto solicitado
+        const PROJECTS = [
+            // --- Categoría 01: Identidad Visual y Diseño Tipográfico ---
+            {
+                id: 1,
+                title: "Fuente Tipográfica Manuscrita – SimpleTIP",
+                category: "Identidad Visual y Diseño Tipográfico",
+                year: "2025",
+                mediaKey: "img_01_simpletip",
+                mediaTag: "[IMG_01_SIMPLETIP]",
+                galleryKey: "galeria_01_simpletip_proceso",
+                galleryTag: "[GALERIA_01_SIMPLETIP_PROCESO]",
+                description: "Creación integral de una fuente manuscrita amigable y juguetona orientada a títulos y materiales didácticos: desde bocetaje en retícula (hamburguefontsiv), trazo fino y pasado a limpio en albanene hasta digitalización en FontForge, ajuste de métricas y exportación en OpenType.",
+                tools: ["FontForge", "Dibujo en retícula", "Papel albanene", "OpenType"],
+                artType: "typography",
+                challenge: "Diseñar desde cero una tipografía manuscrita infantil que resulte expresiva y divertida sin sacrificar la legibilidad en títulos, carteles escolares y materiales didácticos.",
+                process: "Definición de altura de x y línea base con la palabra guía 'hamburguefontsiv', trazado fino de caja baja, pasado a limpio en papel albanene, vectorización, ajuste de kerning/métricas en FontForge y compilación del archivo .otf.",
+                decisions: "Terminales curvas, remates juguetones en letras clave ('g', 'f', 's') y una ligera ondulación constante que aporta dinamismo manteniendo estabilidad sobre la línea base."
+            },
+            {
+                id: 2,
+                title: "Identidad Visual Personal – Vanessa Pérez",
+                category: "Identidad Visual y Diseño Tipográfico",
+                year: "2026",
+                mediaKey: "img_02_identidad_vjp",
+                mediaTag: "",
+                description: "Sistema completo de marca personal: monograma VJP, paleta cromática (#F7F7F7, #1A1A1A, #8B6FD6, #DCC6FF), sistema tipográfico en familia Montserrat, recursos florales orgánicos y aplicaciones en papelería y redes sociales.",
+                tools: ["Illustrator", "Branding", "Identidad Visual"],
+                artType: "branding",
+                challenge: "Construir una identidad profesional que refleje autenticidad, cercanía y creatividad sin perder rigor ni versatilidad para adaptarse a distintos proyectos de diseño.",
+                process: "Definición de concepto principal, eslogan ('Donde las ideas encuentran su forma'), exploración de bocetos para el monograma VJP, selección de paleta y tipografía, y pruebas en papelería y banners.",
+                decisions: "Combinación de la geometría limpia de Montserrat con la fluidez orgánica del monograma VJP y flores lineales, aplicando la regla 70/20/10 con crema, negro, lavanda y lila."
+            },
+
+            // --- Categoría 02: Ilustración Digital y Dibujo Anatómico ---
+            {
+                id: 3,
+                title: "Diseño de Personaje Mashup y Ficha Técnica – Chistitch",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2025",
+                mediaKey: "img_03_chistitch",
+                mediaTag: "[IMG_03_CHISTITCH]",
+                galleryKey: "galeria_03_chistitch_boceto",
+                galleryTag: "[GALERIA_03_CHISTITCH_BOCETO]",
+                description: "Fusión conceptual y visual de Stitch y Chimuelo desde el análisis de referencias y bocetos a lápiz hasta entintado vectorial, color con luces y sombras en Illustrator y ficha técnica ilustrada.",
+                tools: ["Illustrator", "Lápiz", "Diseño de Personajes"],
+                artType: "illustration",
+                challenge: "Integrar de forma armónica los rasgos más icónicos de dos personajes muy reconocidos (Stitch y Chimuelo) para dar vida a una criatura original con personalidad propia.",
+                process: "Análisis comparativo de proporciones y rasgos, lluvia de ideas, bocetaje tradicional, entintado digital (line art), aplicación de volumen con luces y sombras, y diseño de ficha técnica con historia.",
+                decisions: "Balance entre el cuerpo compacto y orejas expresivas de Stitch con las alas, ojos verdes y aleta caudal roja de Chimuelo, integrando un escenario ilustrado que refuerza su narrativa."
+            },
+            {
+                id: 4,
+                title: "Ilustración Vectorial – Panda con Bambú",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2025",
+                mediaKey: "img_04_panda",
+                mediaTag: "[IMG_04_PANDA]",
+                galleryKey: "galeria_04_panda_boceto",
+                galleryTag: "[GALERIA_04_PANDA_BOCETO]",
+                description: "Ilustración de personaje para salida impresa y digital (stickers, playeras, avatares), documentando la transición del dibujo tradicional a lápiz hasta el entintado, texturizado y color vectorial.",
+                tools: ["Illustrator", "Lápiz", "Ilustración Vectorial"],
+                artType: "illustration",
+                challenge: "Desarrollar una ilustración comercial versátil capaz de funcionar tanto en productos físicos (merchandising) como en formatos digitales para redes sociales.",
+                process: "Dibujo tradicional a lápiz, digitalización y limpieza, trazado de line art por capas en Illustrator y aplicación de pinceles texturizados para simular el pelaje y el follaje de bambú.",
+                decisions: "Contraste limpio en blanco y negro con acentos verdes naturales en el bambú, utilizando trazos orgánicos de textura para conservar la calidez del dibujo a mano."
+            },
+            {
+                id: 5,
+                title: "Estudio de Anatomía Masculina",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2024",
+                mediaKey: "img_05_anatomia_masculina",
+                mediaTag: "[IMG_05_ANATOMIA_MASCULINA]",
+                galleryKey: "galeria_05_anatomia_vistas",
+                galleryTag: "[GALERIA_05_ANATOMIA_VISTAS]",
+                description: "Serie de láminas anatómicas a lápiz enfocadas en la estructura ósea (esqueleto de frente) y proporciones del cuerpo masculino en vistas de frente, perfil y espaldas.",
+                tools: ["Grafito / Lápiz", "Dibujo Anatómico"],
+                artType: "sketch",
+                challenge: "Comprender y representar con precisión la estructura ósea y los cánones de proporción de la figura humana masculina desde diferentes ángulos.",
+                process: "Estudio de referencias anatómicas, trazado de ejes de simetría y guías de proporción (hombros, cadera, pelvis, rodillas) y sombreado sutil con grafito.",
+                decisions: "Línea limpia y valoraciones tonales controladas para resaltar la estructura muscular y ósea de forma didáctica y clara."
+            },
+            {
+                id: 6,
+                title: "Estudio de Luces, Sombras y Poses Dinámicas",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2024",
+                mediaKey: "img_06_anatomia_femenina",
+                mediaTag: "[IMG_06_ANATOMIA_FEMENINA]",
+                galleryKey: "galeria_06_carboncillo_trescuartos",
+                galleryTag: "[GALERIA_06_CARBONCILLO_TRESCUARTOS]",
+                description: "Ejercicios de figura femenina en movimiento (perfil y tres cuartos) al carboncillo explorando claroscuro, volumen y línea de acción.",
+                tools: ["Carboncillo", "Claroscuro"],
+                artType: "sketch",
+                challenge: "Capturar el dinamismo, el equilibrio y la tridimensionalidad del cuerpo femenino en movimiento utilizando una técnica expresiva de alto contraste.",
+                process: "Planteamiento de la línea de acción y equilibrio, construcción volumétrica de la pose y modelado tonal progresivo con carboncillo.",
+                decisions: "Uso marcado del claroscuro y reservas de luz sobre el papel para generar profundidad, peso visual y sensación de movimiento fluido."
+            },
+            {
+                id: 7,
+                title: "Retrato Realista a Lápiz",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2024",
+                mediaKey: "img_07_retrato",
+                mediaTag: "[IMG_07_RETRATO]",
+                description: "Estudio de la cabeza humana basado en fotografía de referencia aplicando cánones de proporción facial y gradación tonal.",
+                tools: ["Grafito / Lápiz", "Proporción Facial"],
+                artType: "sketch",
+                challenge: "Lograr parecido, naturalidad y volumen facial partiendo de una fotografía real mediante el dominio de las proporciones de la cabeza humana.",
+                process: "Trazado de retícula de proporciones verticales (tercios faciales), encaje de rasgos principales y construcción gradual de sombras y texturas del cabello.",
+                decisions: "Sombreado suave en mejillas y mandíbula para modelar el rostro sin endurecer la expresión, reservando mayor contraste para ojos y cejas."
+            },
+            {
+                id: 8,
+                title: "Anatomía Comparada – Criatura Fantástica Original",
+                category: "Ilustración Digital y Dibujo Anatómico",
+                year: "2024",
+                mediaKey: "img_08_criatura",
+                mediaTag: "[IMG_08_CRIATURA]",
+                description: "Criatura original a lápiz que fusiona anatomía de ave, reptil y animal acuático, destacando volumen y contraste de texturas (plumas, escamas y aletas).",
+                tools: ["Grafito / Lápiz", "Anatomía Comparada"],
+                artType: "sketch",
+                challenge: "Diseñar una criatura fantástica verosímil combinando sistemas anatómicos de tres especies distintas (ave, reptil y pez) en un solo organismo coherente.",
+                process: "Investigación de anatomía animal comparada, bocetaje de silueta fluida y detallado minucioso a lápiz de plumas en la cabeza, cuerpo escamoso y aletas caudales.",
+                decisions: "Transiciones orgánicas entre texturas contrastantes y sombreado direccional para dar peso y credibilidad tridimensional a la criatura."
+            },
+
+            // --- Categoría 03: Animación 2D y Modelado 3D ---
+            {
+                id: 9,
+                title: "Modelado y Animación 3D – Unidad-01: Primer Paso",
+                category: "Animación 2D y Modelado 3D",
+                year: "2025",
+                mediaKey: "vid_09_unidad01",
+                mediaTag: "[VID_09_UNIDAD01]",
+                posterKey: "poster_09_unidad01",
+                posterTag: "[POSTER_09_UNIDAD01]",
+                description: "Animación 3D de personaje robótico en ciclo de caminata con múltiples ángulos de cámara, pantalla de carga «Now Loading...», audio mecánico y transición glitch.",
+                tools: ["Modelado y Animación 3D", "Postproducción"],
+                artType: "video3d",
+                isVideo: true,
+                challenge: "Modelar y animar un personaje 3D articulado logrando un ciclo de caminata convincente y presentarlo como una pieza audiovisual con narrativa digital.",
+                process: "Modelado geométrico con materiales metálicos cian, rigging básico, animación del ciclo de paso en vista frontal y lateral, e integración de intro 'Now Loading', SFX mecánicos y cierre glitch.",
+                decisions: "Estética sci-fi minimalista con iluminación limpia que resalta los reflejos metálicos del robot y refuerza el peso de cada pisada."
+            },
+            {
+                id: 10,
+                title: "Animación 2D Frame a Frame – Ciclo de Fuego",
+                category: "Animación 2D y Modelado 3D",
+                year: "2025",
+                mediaKey: "vid_10_fuego",
+                mediaTag: "[VID_10_FUEGO]",
+                posterKey: "poster_10_fuego",
+                posterTag: "[POSTER_10_FUEGO]",
+                description: "Ejercicio de animación tradicional enfocado en VFX orgánicos con movimiento fluido y continuo de llamas y chispas.",
+                tools: ["Animación 2D", "Frame a Frame", "VFX"],
+                artType: "video2d",
+                isVideo: true,
+                challenge: "Representar el comportamiento impredecible pero cíclico del fuego mediante animación cuadro a cuadro sin perder fluidez.",
+                process: "Bocetaje de ondas ascendentes, dibujo de fotogramas clave e intermedios (in-betweens), y coloreado en dos tonos de alto contraste (amarillo y rojo).",
+                decisions: "Siluetas afiladas y desprendimiento rítmico de chispas en la parte superior para transmitir energía y calor continuo."
+            },
+            {
+                id: 11,
+                title: "Animación 2D – Fundamentos de Rebote (Squash & Stretch)",
+                category: "Animación 2D y Modelado 3D",
+                year: "2025",
+                mediaKey: "vid_11_rebote",
+                mediaTag: "[VID_11_REBOTE]",
+                posterKey: "poster_11_rebote",
+                posterTag: "[POSTER_11_REBOTE]",
+                description: "Práctica de principios clásicos de animación aplicando compresión, estiramiento, ritmo y trayectoria en arco.",
+                tools: ["Animación 2D", "Principios de Animación"],
+                artType: "video2d",
+                isVideo: true,
+                challenge: "Transmitir sensación de peso, elasticidad y gravedad sobre una forma geométrica simple usando principios fundamentales de animación.",
+                process: "Planificación de arcos de trayectoria y espaciado (timing & spacing), aplicando estiramiento en la caída y compresión al impactar contra el suelo.",
+                decisions: "Fondo blanco limpio y color sólido vibrante para que la atención recaiga totalmente en la fluidez del movimiento y la deformación elástica."
+            },
+
+            // --- Categoría 04: Edición de Video y Contenido Audiovisual ---
+            {
+                id: 12,
+                title: "Video Promocional – Beat Neon Fest",
+                category: "Edición de Video y Contenido Audiovisual",
+                year: "2025",
+                mediaKey: "vid_12_neonfest",
+                mediaTag: "[VID_12_NEONFEST]",
+                posterKey: "poster_12_neonfest",
+                posterTag: "[POSTER_12_NEONFEST]",
+                description: "Reel promocional con edición rítmica sincronizada a música del cartel (Morat, Imagine Dragons, Olivia Rodrigo), tipografía neón animada y datos clave del evento.",
+                tools: ["Edición de Video", "Motion Graphics"],
+                artType: "video",
+                isVideo: true,
+                challenge: "Generar expectativa y comunicar los datos esenciales del festival en un formato dinámico pensado para captar la atención en redes sociales.",
+                process: "Selección de fragmentos de presentaciones en vivo, mezcla musical progresiva, sincronización de cortes al beat y animación de títulos para cada artista y sede.",
+                decisions: "Tipografía con resplandor neón y contornos de alto contraste que garantizan lectura inmediata sobre escenas de conciertos con luces cambiantes."
+            },
+            {
+                id: 13,
+                title: "Video de Viaje y Recorrido Cultural – El Salvador",
+                category: "Edición de Video y Contenido Audiovisual",
+                year: "2025",
+                mediaKey: "vid_13_elsalvador",
+                mediaTag: "[VID_13_ELSALVADOR]",
+                posterKey: "poster_13_elsalvador",
+                posterTag: "[POSTER_13_ELSALVADOR]",
+                description: "Pieza audiovisual dinámica con transiciones creativas (collage y papel rasgado) recorriendo BINAES, Lago Ilopango y Puerta del Diablo.",
+                tools: ["Edición de Video", "Storytelling"],
+                artType: "video",
+                isVideo: true,
+                challenge: "Condensar la riqueza arquitectónica y natural de distintos puntos turísticos de El Salvador en un video breve, fresco y envolvente.",
+                process: "Curaduría de tomas urbanas y de paisaje, armado narrativo por locaciones (BINAES, Lago Ilopango, Puerta del Diablo) y diseño de transiciones rítmicas.",
+                decisions: "Uso de efectos de collage fotográfico, papel rasgado y títulos estilizados que refuerzan la sensación de diario visual de viaje."
+            },
+
+            // --- Categoría 05: Fotografía Digital y Edición ---
+            {
+                id: 14,
+                title: "Fotografía de Paisaje – Calidez en una Salida de Sol",
+                category: "Fotografía Digital y Edición",
+                year: "2025",
+                mediaKey: "img_14_yosemite",
+                mediaTag: "[IMG_14_YOSEMITE]",
+                description: "Captura en el Parque Nacional Yosemite al amanecer, equilibrando luz natural matutina y contraste entre tonos fríos y cálidos.",
+                tools: ["Fotografía Digital", "Iluminación Natural"],
+                artType: "photo",
+                challenge: "Capturar la amplitud y tranquilidad de un paisaje natural aprovechando únicamente la luz del amanecer para transmitir calidez en un entorno frío.",
+                process: "Encuadre abierto en planos escalonados (pradera, pinos y montañas al fondo) esperando el ángulo óptimo de los primeros rayos del sol.",
+                decisions: "Composición asimétrica que guía la mirada hacia el valle central y destaca el diálogo cromático entre azules fríos y verdes/dorados cálidos."
+            },
+            {
+                id: 15,
+                title: "Retrato Documental y Edición – Un Compañero de por Vida",
+                category: "Fotografía Digital y Edición",
+                year: "2025",
+                mediaKey: "img_15_abuelos",
+                mediaTag: "[IMG_15_ABUELOS]",
+                galleryKey: "galeria_15_abuelos_original",
+                galleryTag: "[GALERIA_15_ABUELOS_ORIGINAL]",
+                description: "Fotografía documental con recorte compositivo y desaturación selectiva (entorno en blanco y negro, pareja a color) para destacar la conexión emocional.",
+                tools: ["Fotografía y Edición Digital"],
+                artType: "photo",
+                challenge: "Transformar una captura espontánea de la vida cotidiana en una imagen narrativa centrada exclusivamente en el vínculo afectivo de la pareja.",
+                process: "Captura natural sin posado, recorte para potenciar las líneas convergentes del puente y edición selectiva separando el fondo de los protagonistas.",
+                decisions: "Desaturación del entorno a blanco y negro conservando el color únicamente en la pareja, dirigiendo de inmediato la emoción y atención del espectador."
+            },
+
+            // --- Categoría 06 (AL FINAL): Diseño Editorial y Publicitario ---
+            {
+                id: 16,
+                title: "Revista El Cuento: Revista de Imaginación (No. 11)",
+                category: "Diseño Editorial y Publicitario",
+                year: "2025",
+                mediaKey: "img_16_revista_el_cuento",
+                mediaTag: "[IMG_16_REVISTA_EL_CUENTO]",
+                galleryKey: "galeria_16_revista_interior",
+                galleryTag: "[GALERIA_16_REVISTA_INTERIOR]",
+                description: "Rediseño editorial y maquetación bimestral («Cuentos para viajeros») con portada, directorio, carta del editor, sumario, notas culturales, El Guardagujas, Viajes y anuncios internos.",
+                tools: ["Diseño Editorial", "Maquetación"],
+                artType: "editorial",
+                challenge: "Renovar la presentación visual de la ficción breve latinoamericana para atraer a jóvenes lectores que buscan experiencias literarias más allá de las lecturas escolares.",
+                process: "Estructuración de retícula editorial, jerarquización de secciones (directorio, carta del editor, sumario y notas breves) e integración narrativa de 'El Guardagujas' de Juan José Arreola y 'Viajes' de Julio Cortázar.",
+                decisions: "Equilibrio entre bloques de lectura limpia y páginas ilustradas de alto impacto visual, combinando tipografía legible con composiciones dinámicas que acompañan el ritmo de cada relato."
+            },
+            {
+                id: 17,
+                title: "Menú Físico y Digital – Cafetería Karí Kape",
+                category: "Diseño Editorial y Publicitario",
+                year: "2026",
+                mediaKey: "img_17_menu_karikape",
+                mediaTag: "[IMG_17_MENU_KARIKAPE]",
+                galleryKey: "galeria_17_karikape_trello",
+                galleryTag: "[GALERIA_17_KARIKAPE_TRELLO]",
+                description: "Rediseño de menú impreso y digital interactivo con QR gestionado en equipo con Scrum en Trello, abarcando fotografía, propuesta A, iconografía y prototipo fino.",
+                tools: ["Scrum", "Trello", "Fotografía", "Diseño Editorial"],
+                artType: "menu",
+                challenge: "Crear un menú físico y digital claro, apetitoso y coherente con el concepto cálido ('Aroma a hogar') de la cafetería Karí Kape dentro de un sprint de 21 días.",
+                process: "Organización ágil en tablero Trello (Backlog, Sprint, Revisión), sesión y edición fotográfica de productos, desarrollo de la Propuesta A y validación iterativa hasta lograr el prototipo fino.",
+                decisions: "Paleta de tonos cálidos y crema que evocan el café artesanal, organización intuitiva por categorías (Cafés, Bebidas Frías, Alimentos), iconografía lineal y código QR integrado."
+            },
+            {
+                id: 18,
+                title: "Campaña Impresa – Neon Beat Fest",
+                category: "Diseño Editorial y Publicitario",
+                year: "2025",
+                mediaKey: "img_18_campana_neonfest",
+                mediaTag: "[IMG_18_CAMPANA_NEONFEST]",
+                galleryKey: "galeria_18_neonfest_lona",
+                galleryTag: "[GALERIA_18_NEONFEST_LONA]",
+                description: "Diseño gráfico y preparación técnica de preprensa (sangrados y Pantone 179C) de lona banner de araña, tríptico frente/vuelta y cartel promocional.",
+                tools: ["Preprensa", "Illustrator"],
+                artType: "poster",
+                challenge: "Desarrollar un sistema de impresos promocionales coherente para un festival de música pop juvenil, cumpliendo estrictos estándares técnicos de salida a impresión.",
+                process: "Recopilación de material gráfico del cartel artístico, bocetaje y digitalización vectorial de los tres másters (lona con 2 cm de sangrado, cartel con 5 mm y tríptico con 3 mm).",
+                decisions: "Alto contraste sobre fondo oscuro con acentos vibrantes tipo neón y tramas pop para capturar la energía del festival, manteniendo legibilidad en fecha, sede y alineación de artistas."
+            },
+            {
+                id: 19,
+                title: "Display Publicitario 3D – Super Mario Galaxy: La Película",
+                category: "Diseño Editorial y Publicitario",
+                year: "2026",
+                mediaKey: "img_19_display_mario",
+                mediaTag: "[IMG_19_DISPLAY_MARIO]",
+                galleryKey: "galeria_19_mario_maqueta",
+                galleryTag: "[GALERIA_19_MARIO_MAQUETA]",
+                description: "Montaje gráfico y estructural en Illustrator con capas de suaje (corte, doblez, guías y rebase de 1 cm) validado con maqueta a escala.",
+                tools: ["Illustrator", "Suaje", "Maquetación"],
+                artType: "display3d",
+                challenge: "Trasladar la identidad visual de una película animada a un exhibidor tridimensional de punto de venta que mantenga estabilidad estructural y visibilidad desde múltiples ángulos.",
+                process: "Recopilación de personajes y logotipos, trazado técnico por capas separadas (Corte, Doblez, Guías y Gráficos con rebase de 1 cm) y armado de maqueta en cartulina opalina.",
+                decisions: "Jerarquía visual centrada en el logotipo superior y personajes protagonistas en el plano frontal, asegurando continuidad gráfica en los dobleces y pestañas de armado."
+            }
+        ];
+
+        // Estado de la aplicación
+        let activeCategory = "Todos";
+        let editMode = false;
+        let currentModalProjectId = null;
+        let customLogoUrl = null;
+        // Almacena URLs locales cargadas por Vanessa durante la sesión: { [projectId]: { url, type } }
+        const customMedia = {};
+
+        // =========================================================
+        // GENERADOR DE PLACEHOLDERS EDITORIALES SVG POR TEMÁTICA
+        // =========================================================
+        function getOfficialLogoMarkup(extraClasses = "w-full h-full") {
+            const logoSrc = customLogoUrl || (isRealLink(ENLACES_PORTAFOLIO.logo_vjp) ? ENLACES_PORTAFOLIO.logo_vjp : null);
+            if (logoSrc) {
+                return `<img src="${logoSrc}" alt="Logotipo oficial Vanessa Pérez VJP" class="${extraClasses} object-contain logo-blend">`;
+            }
+            return `<svg class="${extraClasses}" aria-label="Logotipo oficial Vanessa Pérez VJP"><use href="#vjp-official-logo"></use></svg>`;
+        }
+
+        function getTaggedPlaceholder(project) {
+            return `
+                <div class="relative w-full h-full">
+                    ${getArtworkSVG(project)}
+                    <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/90 border border-lavanda/40 text-negro text-[10px] font-bold tracking-wider shadow-sm backdrop-blur-sm">
+                        Etiqueta: ${project.mediaTag}
+                    </span>
+                </div>`;
+        }
+
+        function getArtworkSVG(project) {
+            const type = project.artType;
+            // Proyecto #6: Identidad Visual Personal – Vanessa Pérez (VJP) muestra el logotipo oficial
+            if (type === "branding") {
+                return `
+                    <div class="w-full h-full bg-crema relative flex flex-col items-center justify-center p-5">
+                        <div class="w-32 h-36 sm:w-36 sm:h-40 flex items-center justify-center">
+                            ${getOfficialLogoMarkup("w-full h-full")}
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-negro border border-negro/10" title="#1A1A1A"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-lavanda" title="#8B6FD6"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-lila" title="#DCC6FF"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-crema border border-negro/20" title="#F7F7F7"></span>
+                        </div>
+                    </div>`;
+            }
+            if (type === "editorial" || type === "menu") {
+                return `
+                    <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="240" fill="#F0ECF9"/>
+                        <rect x="70" y="32" width="125" height="176" rx="6" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="0.12"/>
+                        <rect x="205" y="32" width="125" height="176" rx="6" fill="#1A1A1A"/>
+                        <rect x="88" y="54" width="60" height="8" rx="4" fill="#8B6FD6"/>
+                        <rect x="88" y="72" width="90" height="5" rx="2.5" fill="#1A1A1A" fill-opacity="0.2"/>
+                        <rect x="88" y="84" width="76" height="5" rx="2.5" fill="#1A1A1A" fill-opacity="0.15"/>
+                        <rect x="88" y="106" width="88" height="80" rx="6" fill="#DCC6FF" fill-opacity="0.6"/>
+                        <circle cx="268" cy="108" r="34" fill="#8B6FD6" fill-opacity="0.35"/>
+                        <rect x="232" y="160" width="72" height="6" rx="3" fill="#F7F7F7" fill-opacity="0.7"/>
+                        <rect x="244" y="174" width="48" height="4" rx="2" fill="#DCC6FF"/>
+                    </svg>`;
+            }
+            if (type === "poster" || type === "display3d") {
+                return `
+                    <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="240" fill="#1A1A1A"/>
+                        <circle cx="310" cy="60" r="70" fill="#8B6FD6" fill-opacity="0.25"/>
+                        <circle cx="90" cy="190" r="60" fill="#DCC6FF" fill-opacity="0.18"/>
+                        <rect x="132" y="28" width="136" height="184" rx="10" fill="#F7F7F7"/>
+                        <rect x="148" y="46" width="104" height="72" rx="6" fill="#8B6FD6"/>
+                        <path d="M168 96L190 66L208 86L222 72L236 96H168Z" fill="#F7F7F7" fill-opacity="0.85"/>
+                        <rect x="148" y="134" width="80" height="9" rx="4.5" fill="#1A1A1A"/>
+                        <rect x="148" y="152" width="104" height="5" rx="2.5" fill="#1A1A1A" fill-opacity="0.3"/>
+                        <rect x="148" y="164" width="66" height="5" rx="2.5" fill="#8B6FD6"/>
+                        <rect x="148" y="182" width="34" height="14" rx="7" fill="#DCC6FF"/>
+                    </svg>`;
+            }
+            if (type === "typography") {
+                return `
+                    <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="240" fill="#F7F7F7"/>
+                        <!-- Retícula tipográfica -->
+                        <line x1="0" y1="75" x2="400" y2="75" stroke="#DCC6FF" stroke-dasharray="4 4"/>
+                        <line x1="0" y1="165" x2="400" y2="165" stroke="#8B6FD6" stroke-opacity="0.5"/>
+                        <line x1="120" y1="0" x2="120" y2="240" stroke="#1A1A1A" stroke-opacity="0.06"/>
+                        <line x1="280" y1="0" x2="280" y2="240" stroke="#1A1A1A" stroke-opacity="0.06"/>
+                        <text x="200" y="148" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="82" fill="#1A1A1A">Aa</text>
+                        <circle cx="295" cy="68" r="14" fill="#8B6FD6"/>
+                        <circle cx="328" cy="68" r="14" fill="#DCC6FF"/>
+                        <circle cx="361" cy="68" r="14" fill="#1A1A1A"/>
+                    </svg>`;
+            }
+            if (type === "illustration" || type === "sketch") {
+                return `
+                    <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="240" fill="${type === 'sketch' ? '#F3F2F0' : '#EFE9FA'}"/>
+                        <path d="M55 180C105 95 190 50 265 95C315 125 335 170 355 140" stroke="#8B6FD6" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <circle cx="200" cy="115" r="56" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="${type === 'sketch' ? '6 4' : 'none'}"/>
+                        <path d="M174 125C186 100 214 100 226 125" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="185" cy="104" r="4" fill="#8B6FD6"/>
+                        <circle cx="215" cy="104" r="4" fill="#8B6FD6"/>
+                        <path d="M295 55L298 63L306 66L298 69L295 77L292 69L284 66L292 63L295 55Z" fill="#8B6FD6"/>
+                    </svg>`;
+            }
+            if (type === "video" || type === "video2d" || type === "video3d") {
+                return `
+                    <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="240" fill="#1A1A1A"/>
+                        <rect x="28" y="24" width="344" height="192" rx="14" fill="#26242C" stroke="#8B6FD6" stroke-opacity="0.4"/>
+                        <circle cx="200" cy="112" r="34" fill="#8B6FD6"/>
+                        <polygon points="192,96 218,112 192,128" fill="#F7F7F7"/>
+                        <!-- Barra de línea de tiempo -->
+                        <rect x="56" y="176" width="288" height="6" rx="3" fill="#F7F7F7" fill-opacity="0.18"/>
+                        <rect x="56" y="176" width="124" height="6" rx="3" fill="#DCC6FF"/>
+                        <circle cx="180" cy="179" r="6" fill="#8B6FD6"/>
+                    </svg>`;
+            }
+            // Fotografía
+            return `
+                <svg viewBox="0 0 400 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="240" fill="#EAE7F2"/>
+                    <rect x="56" y="26" width="288" height="188" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="0.12"/>
+                    <rect x="70" y="40" width="260" height="142" rx="6" fill="#1A1A1A" fill-opacity="0.08"/>
+                    <path d="M70 182L145 108L205 158L255 122L330 182H70Z" fill="#8B6FD6" fill-opacity="0.45"/>
+                    <circle cx="275" cy="76" r="16" fill="#DCC6FF"/>
+                    <rect x="70" y="194" width="84" height="6" rx="3" fill="#1A1A1A" fill-opacity="0.25"/>
+                </svg>`;
+        }
+
+        // =========================================================
+        // RENDERIZADO DE FILTROS Y TARJETAS
+        // =========================================================
+        function renderFilters() {
+            const filterBar = document.getElementById("filterBar");
+            filterBar.innerHTML = CATEGORIES.map((cat, idx) => {
+                const count = cat === "Todos"
+                    ? PROJECTS.length
+                    : PROJECTS.filter(p => p.category === cat).length;
+                const isActive = activeCategory === cat;
+                const label = cat === "Todos" ? cat : `0${idx}. ${cat}`;
+                return `
+                    <button type="button"
+                        onclick="setCategory('${cat}')"
+                        class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium transition-all border ${
+                            isActive
+                                ? 'bg-negro text-crema border-negro shadow-sm'
+                                : 'bg-white text-negro/80 border-negro/15 hover:border-lavanda hover:text-lavanda'
+                        }">
+                        <span>${label}</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                            isActive ? 'bg-lavanda text-white' : 'bg-lila/50 text-negro'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projectsGrid");
+            const countEl = document.getElementById("projectsCount");
+            const filtered = activeCategory === "Todos"
+                ? PROJECTS
+                : PROJECTS.filter(p => p.category === activeCategory);
+
+            if (countEl) {
+                countEl.textContent = activeCategory === "Todos"
+                    ? `Mostrando ${filtered.length} proyectos`
+                    : `Mostrando ${filtered.length} proyectos en «${activeCategory}»`;
+            }
+
+            grid.innerHTML = filtered.map(project => {
+                const media = customMedia[project.id];
+                const configuredSrc = ENLACES_PORTAFOLIO[project.mediaKey];
+                const configuredPoster = project.posterKey ? ENLACES_PORTAFOLIO[project.posterKey] : null;
+                let previewHTML = "";
+
+                if (media) {
+                    if (media.type.startsWith("video/")) {
+                        previewHTML = `<video src="${media.url}" class="w-full h-full object-cover" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`;
+                    } else {
+                        previewHTML = `<img src="${media.url}" alt="${project.title}" class="w-full h-full object-cover">`;
+                    }
+                } else if (isRealLink(configuredSrc)) {
+                    if (project.isVideo) {
+                        const embedUrl = getEmbedUrl(configuredSrc);
+                        if (embedUrl) {
+                            previewHTML = isRealLink(configuredPoster)
+                                ? `<img src="${configuredPoster}" alt="${project.title}" class="w-full h-full object-cover">`
+                                : getTaggedPlaceholder(project);
+                        } else {
+                            const posterAttr = isRealLink(configuredPoster) ? `poster="${configuredPoster}"` : "";
+                            previewHTML = `<video src="${configuredSrc}" ${posterAttr} class="w-full h-full object-cover" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`;
+                        }
+                    } else {
+                        previewHTML = `<img src="${configuredSrc}" alt="${project.title}" class="w-full h-full object-cover">`;
+                    }
+                } else {
+                    previewHTML = getTaggedPlaceholder(project);
+                }
+
+                return `
+                    <article class="project-card bg-white rounded-3xl overflow-hidden border border-negro/10 flex flex-col cursor-pointer group" onclick="openModal(${project.id})">
+                        <!-- Vista previa -->
+                        <div class="relative aspect-[16/10] overflow-hidden bg-crema">
+                            ${previewHTML}
+
+                            <!-- Etiqueta de video si aplica -->
+                            ${project.isVideo ? `
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-negro/80 text-white text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                                    Video / Animación
+                                </span>` : ''}
+
+                            <!-- Botón de subida rápida en Modo Edición -->
+                            ${editMode ? `
+                                <label onclick="event.stopPropagation()" class="absolute bottom-3 right-3 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-lavanda text-white text-[11px] font-bold shadow-md hover:bg-negro transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                    Subir archivo
+                                    <input type="file" accept="image/*,video/*" class="hidden" onchange="handleCardFileUpload(event, ${project.id})">
+                                </label>` : ''}
+                        </div>
+
+                        <!-- Contenido de la tarjeta -->
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-[11px] font-bold text-lavanda uppercase tracking-wider truncate">${project.category}</span>
+                                <span class="text-xs font-medium text-negro/50 shrink-0">${project.year}</span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-negro leading-snug group-hover:text-lavanda transition-colors">
+                                ${project.title}
+                            </h3>
+
+                            <p class="mt-2.5 text-xs sm:text-sm text-negro/70 leading-relaxed line-clamp-3 flex-grow">
+                                ${project.description}
+                            </p>
+
+                            <!-- Herramientas -->
+                            <div class="mt-5 pt-4 border-t border-negro/5 flex flex-wrap gap-1.5">
+                                ${project.tools.map(t => `<span class="px-2.5 py-1 rounded-full bg-crema text-[11px] font-medium text-negro/75">${t}</span>`).join("")}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            renderFilters();
+            renderProjects();
+        }
+
+        function filterAndScroll(category) {
+            setCategory(category);
+            const section = document.getElementById("proyectos");
+            if (section) {
+                section.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        // =========================================================
+        // MODO EDICIÓN Y CARGA LOCAL DE ARCHIVOS
+        // =========================================================
+        function toggleEditMode() {
+            editMode = !editMode;
+            const dot = document.getElementById("editModeDot");
+            const btn = document.getElementById("editModeBtn");
+            const banner = document.getElementById("editModeBanner");
+            const heroLogoEditBtn = document.getElementById("heroLogoEditBtn");
+
+            if (editMode) {
+                dot.classList.remove("bg-negro/30");
+                dot.classList.add("bg-lavanda");
+                btn.classList.add("border-lavanda", "text-lavanda", "bg-lila/20");
+                banner.classList.remove("hidden");
+                if (heroLogoEditBtn) heroLogoEditBtn.classList.remove("hidden");
+                showToast("Modo Edición activado: ya puedes subir archivos locales o cambiar el logo.");
+            } else {
+                dot.classList.add("bg-negro/30");
+                dot.classList.remove("bg-lavanda");
+                btn.classList.remove("border-lavanda", "text-lavanda", "bg-lila/20");
+                banner.classList.add("hidden");
+                if (heroLogoEditBtn) heroLogoEditBtn.classList.add("hidden");
+                showToast("Modo Edición desactivado.");
+            }
+            renderProjects();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            customLogoUrl = URL.createObjectURL(file);
+
+            // Actualizar todas las instancias del logo en navbar, hero y footer
+            document.querySelectorAll(".vjp-logo-slot").forEach(slot => {
+                slot.innerHTML = getOfficialLogoMarkup("w-full h-full");
+            });
+
+            // Re-renderizar tarjetas y modal si el proyecto de identidad está abierto
+            renderProjects();
+            if (currentModalProjectId !== null) {
+                const currentProject = PROJECTS.find(p => p.id === currentModalProjectId);
+                if (currentProject && currentProject.artType === "branding") {
+                    renderModalMedia(currentProject);
+                }
+            }
+            showToast("Logotipo personalizado aplicado en todo el portafolio.");
+        }
+
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = document.getElementById("profilePhotoImg");
+            const placeholder = document.getElementById("profilePhotoPlaceholder");
+            const changeBtn = document.getElementById("changeProfilePhotoBtn");
+
+            img.src = url;
+            img.classList.remove("hidden");
+            placeholder.classList.add("hidden");
+            changeBtn.classList.remove("hidden");
+            showToast("Fotografía personal actualizada en la vista previa.");
+        }
+
+        function handleCardFileUpload(event, projectId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            customMedia[projectId] = {
+                url: URL.createObjectURL(file),
+                type: file.type
+            };
+            renderProjects();
+            showToast("Archivo cargado en la tarjeta del proyecto.");
+        }
+
+        function handleModalFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file || currentModalProjectId === null) return;
+            customMedia[currentModalProjectId] = {
+                url: URL.createObjectURL(file),
+                type: file.type
+            };
+            renderProjects();
+            renderModalMedia(PROJECTS.find(p => p.id === currentModalProjectId));
+            showToast("Archivo cargado en el caso de estudio.");
+        }
+
+        // =========================================================
+        // MODAL DE CASO DE ESTUDIO
+        // =========================================================
+        function renderModalMedia(project) {
+            const container = document.getElementById("modalMediaContainer");
+            const media = customMedia[project.id];
+            const configuredSrc = ENLACES_PORTAFOLIO[project.mediaKey];
+            const configuredPoster = project.posterKey ? ENLACES_PORTAFOLIO[project.posterKey] : null;
+
+            if (media) {
+                if (media.type.startsWith("video/")) {
+                    container.innerHTML = `<video src="${media.url}" controls autoplay class="w-full h-full object-contain bg-negro"></video>`;
+                } else {
+                    container.innerHTML = `<img src="${media.url}" alt="${project.title}" class="w-full h-full object-contain bg-crema">`;
+                }
+            } else if (isRealLink(configuredSrc)) {
+                if (project.isVideo) {
+                    const embedUrl = getEmbedUrl(configuredSrc);
+                    if (embedUrl) {
+                        container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0 bg-negro" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+                    } else {
+                        const posterAttr = isRealLink(configuredPoster) ? `poster="${configuredPoster}"` : "";
+                        container.innerHTML = `<video src="${configuredSrc}" ${posterAttr} controls class="w-full h-full object-contain bg-negro"></video>`;
+                    }
+                } else {
+                    container.innerHTML = `<img src="${configuredSrc}" alt="${project.title}" class="w-full h-full object-contain bg-crema">`;
+                }
+            } else {
+                container.innerHTML = getTaggedPlaceholder(project);
+            }
+
+            // Actualizar etiqueta informativa en barra del modal
+            const tagHint = document.getElementById("modalTagHint");
+            if (tagHint) {
+                const posterNote = project.posterTag ? ` · Poster: ${project.posterTag}` : "";
+                tagHint.textContent = `Etiqueta en código: ${project.mediaTag}${posterNote}`;
+            }
+
+            // Renderizar galería de proceso si el proyecto cuenta con ella
+            const galleryWrap = document.getElementById("modalProcessGallery");
+            const galleryBadge = document.getElementById("modalGalleryTagBadge");
+            const galleryMedia = document.getElementById("modalGalleryMedia");
+            if (project.galleryKey && galleryWrap) {
+                galleryWrap.classList.remove("hidden");
+                galleryBadge.textContent = `Etiqueta: ${project.galleryTag}`;
+                const gallerySrc = ENLACES_PORTAFOLIO[project.galleryKey];
+                if (isRealLink(gallerySrc)) {
+                    galleryMedia.innerHTML = `<img src="${gallerySrc}" alt="Proceso de ${project.title}" class="w-full max-h-[420px] object-contain bg-crema">`;
+                } else {
+                    galleryMedia.innerHTML = `
+                        <div class="p-6 text-center">
+                            <p class="text-xs font-bold text-negro/70">Espacio reservado para imagen de proceso o boceto</p>
+                            <p class="text-[11px] text-negro/50 mt-1">Busca <span class="font-bold text-lavanda">${project.galleryTag}</span> en <code class="bg-white px-1.5 py-0.5 rounded">ENLACES_PORTAFOLIO</code> para pegar tu enlace.</p>
+                        </div>`;
+                }
+            } else if (galleryWrap) {
+                galleryWrap.classList.add("hidden");
+            }
+        }
+
+        function openModal(projectId) {
+            const project = PROJECTS.find(p => p.id === projectId);
+            if (!project) return;
+            currentModalProjectId = projectId;
+
+            document.getElementById("modalCategory").textContent = project.category;
+            document.getElementById("modalYear").textContent = project.year;
+            document.getElementById("modalTitle").textContent = project.title;
+            document.getElementById("modalChallenge").textContent = project.challenge;
+            document.getElementById("modalProcess").textContent = project.process;
+            document.getElementById("modalDecisions").textContent = project.decisions;
+            document.getElementById("modalTools").innerHTML = project.tools
+                .map(t => `<span class="px-3 py-1 rounded-full bg-white border border-negro/10 text-xs font-medium text-negro">${t}</span>`)
+                .join("");
+
+            renderModalMedia(project);
+
+            const modal = document.getElementById("projectModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("projectModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            // Detener video si había alguno reproduciéndose
+            const video = modal.querySelector("video");
+            if (video) video.pause();
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === "projectModal") {
+                closeModal();
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // =========================================================
+        // CONTACTO, COPIADO DE CORREO Y MENÚ MÓVIL
+        // =========================================================
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
+            const feedback = document.getElementById("formFeedback");
+
+            if (!name || !email || !email.includes("@") || !message) {
+                feedback.className = "p-4 rounded-xl text-xs sm:text-sm font-medium bg-red-50 text-red-700 border border-red-200";
+                feedback.textContent = "Por favor completa tu nombre, un correo válido y cuéntame brevemente sobre tu idea.";
+                feedback.classList.remove("hidden");
+                return;
+            }
+
+            feedback.className = "p-4 rounded-xl text-xs sm:text-sm font-medium bg-lila/40 text-negro border border-lavanda/40";
+            feedback.textContent = `¡Gracias, ${name}! Tu mensaje ha sido recibido. Me pondré en contacto contigo muy pronto para darle forma a tu idea.`;
+            feedback.classList.remove("hidden");
+            document.getElementById("contactForm").reset();
+        }
+
+        function copyEmail() {
+            const email = document.getElementById("emailText").textContent;
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Correo copiado al portapapeles.");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobileMenu");
+            const iconOpen = document.getElementById("menuIconOpen");
+            const iconClose = document.getElementById("menuIconClose");
+            menu.classList.toggle("hidden");
+            iconOpen.classList.toggle("hidden");
+            iconClose.classList.toggle("hidden");
+        }
+
+        function closeMobileMenu() {
+            document.getElementById("mobileMenu").classList.add("hidden");
+            document.getElementById("menuIconOpen").classList.remove("hidden");
+            document.getElementById("menuIconClose").classList.add("hidden");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
+        }
+
+        // =========================================================
+        // INICIALIZACIÓN Y ANIMACIONES DE SCROLL
+        // =========================================================
+        function applyConfiguredIdentityAndContact() {
+            // 1. Logo VJP personalizado si se configuró en ENLACES_PORTAFOLIO
+            if (isRealLink(ENLACES_PORTAFOLIO.logo_vjp)) {
+                document.querySelectorAll(".vjp-logo-slot").forEach(slot => {
+                    slot.innerHTML = getOfficialLogoMarkup("w-full h-full");
+                });
+            }
+
+            // 2. Foto de perfil si se configuró en ENLACES_PORTAFOLIO
+            if (isRealLink(ENLACES_PORTAFOLIO.foto_perfil)) {
+                const img = document.getElementById("profilePhotoImg");
+                const placeholder = document.getElementById("profilePhotoPlaceholder");
+                const changeBtn = document.getElementById("changeProfilePhotoBtn");
+                if (img && placeholder && changeBtn) {
+                    img.src = ENLACES_PORTAFOLIO.foto_perfil;
+                    img.classList.remove("hidden");
+                    placeholder.classList.add("hidden");
+                    changeBtn.classList.remove("hidden");
+                }
+            }
+
+            // 3. Correo y redes sociales si se configuraron
+            if (isRealLink(ENLACES_PORTAFOLIO.contacto_email)) {
+                const emailEl = document.getElementById("emailText");
+                if (emailEl) emailEl.textContent = ENLACES_PORTAFOLIO.contacto_email;
+            }
+            if (isRealLink(ENLACES_PORTAFOLIO.contacto_instagram)) {
+                const igEl = document.getElementById("instagramLink");
+                if (igEl) igEl.href = ENLACES_PORTAFOLIO.contacto_instagram;
+            }
+            if (isRealLink(ENLACES_PORTAFOLIO.contacto_behance)) {
+                const beEl = document.getElementById("behanceLink");
+                if (beEl) beEl.href = ENLACES_PORTAFOLIO.contacto_behance;
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            applyConfiguredIdentityAndContact();
+            renderFilters();
+            renderProjects();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
